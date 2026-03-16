@@ -1,0 +1,21 @@
+platform: nodejs
+platformVersion: "20"
+autoDeploy: true
+
+run:
+  port: 3000
+  startCommand: node server.js
+
+databases:
+  primary:
+    enabled: true
+    engine: postgres
+    framework: raw
+    schema: db/primary-schema.sql
+    seed: node db/primary-seed.js
+  analytics:
+    enabled: true
+    engine: postgres
+    framework: raw
+    schema: db/analytics-schema.sql
+    seed: node db/analytics-seed.js
